@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Квиз «Лемана ПРО» — визуальный макет</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="mockup-banner">
+      Визуальный макет · фейковая регистрация и фейковые вопросы · без сервера и без SMS
+    </div>
+    <div class="stripe-band"></div>
+
+    <!-- ===================== ГЛАВНАЯ ===================== -->
+    <main id="screen-landing" class="screen">
+      <div class="landing-grid">
+        <div class="card">
+          <span class="eyebrow">Лемана ПРО · Квиз</span>
+          <h1>Проверь себя в деле</h1>
+          <p class="landing-subtitle">
+            Впиши имя и номер телефона — пришлём код подтверждения по SMS, а
+            дальше 10 вопросов и 10 минут на всё про всё.
+          </p>
+          <form id="form-register">
+            <label>
+              Имя
+              <input id="input-name" type="text" placeholder="Ваше имя" maxlength="100" autocomplete="name" />
+            </label>
+            <label>
+              Телефон
+              <input id="input-phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" value="+7" />
+            </label>
+            <p id="register-error" class="error-banner hidden"></p>
+            <button type="submit" style="width: 100%">Начать квиз</button>
+          </form>
+        </div>
+
+        <div class="receipt">
+          <div class="receipt-head">
+            <h2>Таблица лидеров</h2>
+            <span class="receipt-updated" id="leaderboard-updated"></span>
+          </div>
+          <table class="receipt-table" id="leaderboard-table-landing">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Имя</th>
+                <th>Верно</th>
+                <th>Время</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div class="receipt-zigzag"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===================== ПОДТВЕРЖДЕНИЕ ===================== -->
+    <main id="screen-otp" class="screen hidden">
+      <div class="card" style="max-width: 420px; margin: 0 auto">
+        <span class="eyebrow">Подтверждение</span>
+        <h1>Введите код</h1>
+        <p class="hint" id="otp-phone-hint"></p>
+
+        <form id="form-otp">
+          <div class="otp-boxes">
+            <input type="text" inputmode="numeric" maxlength="1" />
+            <input type="text" inputmode="numeric" maxlength="1" />
+            <input type="text" inputmode="numeric" maxlength="1" />
+            <input type="text" inputmode="numeric" maxlength="1" />
+            <input type="text" inputmode="numeric" maxlength="1" />
+            <input type="text" inputmode="numeric" maxlength="1" />
+          </div>
+          <p id="otp-error" class="error-banner hidden"></p>
+          <button type="submit" style="width: 100%">Подтвердить</button>
+          <div class="otp-resend">
+            <span>Не пришёл код?</span>
+            <button type="button" class="button-ghost" id="btn-resend">Отправить ещё раз</button>
+          </div>
+        </form>
+        <p class="hint" style="margin-top: 12px">
+          Макет: код фейковый, подойдут любые 6 цифр.
+        </p>
+      </div>
+    </main>
+
+    <!-- ===================== КВИЗ ===================== -->
+    <main id="screen-quiz" class="screen hidden">
+      <div class="timer" id="timer">
+        <span class="timer-label">Осталось</span>
+        <span id="timer-value">10:00</span>
+      </div>
+      <p class="progress" id="quiz-progress">Вопрос 1 из 10</p>
+      <h2 id="quiz-question"></h2>
+      <div class="options" id="quiz-options"></div>
+      <button id="btn-next" disabled>Далее</button>
+    </main>
+
+    <!-- ===================== РЕЗУЛЬТАТ ===================== -->
+    <main id="screen-result" class="screen hidden">
+      <span class="eyebrow">Готово</span>
+      <h1>Результат</h1>
+      <p class="result-score" id="result-score"></p>
+      <p class="result-rank" id="result-rank"></p>
+      <button id="btn-to-leaderboard">Посмотреть таблицу лидеров</button>
+    </main>
+
+    <!-- ===================== ЛИДЕРБОРД (отдельный экран) ===================== -->
+    <main id="screen-leaderboard" class="screen hidden">
+      <div class="receipt">
+        <div class="receipt-head">
+          <h2>Таблица лидеров</h2>
+          <span class="receipt-updated"></span>
+        </div>
+        <table class="receipt-table" id="leaderboard-table-full">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Имя</th>
+              <th>Верно</th>
+              <th>Время</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <div class="receipt-zigzag"></div>
+      </div>
+      <div style="margin-top: 24px">
+        <button id="btn-to-home">На главную</button>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
